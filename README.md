@@ -1,87 +1,335 @@
-# AIHack26 | PS-04 | NeuroNex
+# NeuroNex – Banking AI Copilot
 
-## GenAI Customer-Support Copilot for Banking
+### AIHack26 | PS-04 – GenAI Customer-Support Copilot for Banking
 
-**Problem ID:** PS-04  
-**Team:** NeuroNex  
-**College:** G. Pullaiah College of Engineering and Technology  
-**Team lead:** [ADD NAME]  
-**Team members:** [ADD NAME, ROLL NUMBER, COLLEGE FOR EACH MEMBER]
+**An AI-powered conversational banking assistant using Retrieval-Augmented Generation (RAG), Machine Learning, and Generative AI.**
 
-> Submission starter prepared from the team's Banking AI Copilot project. Replace every `[ADD ...]` placeholder and verify all results before final submission.
+---
 
-## Solution overview
-The application is a Streamlit banking customer-support interface. The current code provides customer and employee workflows, support tickets, chat history, analytics, an intent-classification pipeline, and retrieval-augmented answer generation over banking knowledge content. The intent model is a scikit-learn pipeline saved as `banking_intent_model.pkl`; the RAG component is implemented in `rag_engine.py` and uses TF-IDF/cosine similarity to retrieve relevant text before calling the Groq-hosted language model.
+## 🚀 Project Links
 
-## Features present in the supplied code
-- Customer registration/login and employee/admin login
-- Banking query interface and conversation history
-- Intent classification using a trained model
-- Retrieval of relevant banking FAQ/knowledge snippets
-- Support ticket creation, employee replies and status updates
-- Basic interaction analytics
+| Resource | Link |
+|---|---|
+| Live Application | [Launch Banking AI Copilot](https://aihack26-ps04-neuronex-zhqkav999betkwhxehdnzf.streamlit.app/) |
+| GitHub Repository | [View Source Code](https://github.com/badihehalnikitha1006/AIHack26-PS04-NeuroNex) |
+| GitHub Pages | [Open NeuroNex](https://badihehalnikitha1006.github.io/AIHack26-PS04-NeuroNex/) |
 
-## Architecture
-See [architecture diagram](docs/architecture.png) and editable [Mermaid source](docs/architecture.mmd).
+---
 
-## Tech stack
-Python, Streamlit, pandas, Plotly, scikit-learn, joblib, Hugging Face `datasets`, TF-IDF retrieval, Groq API, SQLite.
+## 👥 Team Details
 
-## Dataset
-**BANKING77** by PolyAI: https://huggingface.co/datasets/PolyAI/banking77  
-License: Creative Commons Attribution 4.0 International (CC BY 4.0). It contains 13,083 English banking customer-service queries across 77 intent classes (10,003 train / 3,080 test). Cite the dataset and paper when using it. The supplied `data/` folder contains the dataset parquet files from the provided project archive.
+**Team Name:** NeuroNex  
+**Team Lead:** Nikitha – 24ATA05028  
+**College:** G. Pullaiah College of Engineering and Technology (GPCET)
 
-Citation: Casanueva et al., “Efficient Intent Detection with Dual Sentence Encoders,” 2020. https://arxiv.org/abs/2003.04807
+| S.No. | Team Member Name | Roll Number |
+|---:|---|---|
+| 1 | Nikitha | 24ATA05028 |
+| 2 | Thanmayi | 24ATA05041 |
+| 3 | P. Samitha | 24ATA05246 |
+| 4 | S. Mayuri | 24ATA05282 |
+| 5 | N. Bindhu Saritha | 24ATA05241 |
+| 6 | B. Sri Nandini | 24ATA05030 |
+| 7 | Kummari Jyosthna | 24ATA05178 |
+| 8 | Besta Mounika | 24ATA05039 |
 
-## Setup and run (CPU laptop)
-1. Install Python 3.11.
-2. Clone this repository and open its folder.
-3. Create and activate a virtual environment:
-   ```powershell
-   py -3.11 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-4. Install dependencies:
-   ```powershell
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-5. Create `.streamlit/secrets.toml` locally (do not commit it) or set environment variables. Example:
-   ```toml
-   GROQ_API_KEY = \"your_key_here\"
-   ADMIN_USERNAME = \"bankadmin\"
-   ADMIN_PASSWORD = \"change_this_password\"
-   ```
-   Alternatively copy `.env.example` to `.env`; ensure your app's environment loader/configuration is set up to read it. The current code reads Streamlit secrets or process environment variables; it does not itself load `.env`.
-6. Start the app from the repository root:
-   ```powershell
-   python -m streamlit run app.py
-   ```
-7. Open http://localhost:8501.
+**Problem Statement:** PS-04 – GenAI Customer-Support Copilot for Banking
 
-**Note:** Intent-label names are loaded by `app.py` from Hugging Face `datasets` at runtime. Internet access may be needed on first run. Groq-generated answers require a valid API key and internet access. Intent classification and local retrieval are CPU-compatible.
+---
 
-## Model training and evaluation
-- Training script: `train_model.py`
-- Interactive/manual test script: `test_model.py`
-- Model artifact: `banking_intent_model.pkl` (~15.5 MB, below the 100 MB limit).
-- Run `python train_model.py` to retrain, then run `python test_model.py` for sample predictions.
-- **Do not claim metrics until you run evaluation on the held-out test split.** Fill `docs/test_report.md` with measured accuracy, macro-F1, weighted-F1, and baseline results.
+## 📌 Problem Statement
 
-## Test report and screenshots
-- Test report template: `docs/test_report.md`
-- Add genuine application screenshots to `screenshots/` and link them here.
+Banking customers frequently need information about banking services, account-related procedures, policies, and other common banking queries.
 
-## Demo and pitch deck
-- Demo video: [ADD UNLISTED YOUTUBE OR DRIVE LINK]
-- Five-slide pitch deck: `docs/pitch_deck.pdf` (starter template; update team details and measured results).
+Traditional customer-support systems can involve long waiting times, repetitive manual responses, and difficulty accessing relevant information quickly.
 
-## Team details to complete
-| Role | Name | Roll number | College |
-|---|---|---|---|
-| Team lead | [ADD] | [ADD] | GPCET |
-| Member 2 | [ADD] | [ADD] | GPCET |
-| Member 3 | [ADD] | [ADD] | GPCET |
+The challenge is to develop an intelligent customer-support solution using Generative AI that can understand customer questions and provide relevant, context-aware responses.
 
-## Safety and limitations
-This is a hackathon prototype, not a production banking system. Do not enter real account numbers, passwords, card details, OTPs, or personal banking data. Responses must be verified by a human; the copilot must not authorize transactions or make financial decisions.
+## 💡 Our Solution – NeuroNex
+
+NeuroNex is a Generative AI-powered Banking Customer-Support Copilot designed to simplify access to banking information.
+
+It combines Machine Learning-based intent classification, Retrieval-Augmented Generation (RAG), and a Groq-powered Large Language Model to process customer questions and generate relevant answers using available banking documents.
+
+The application provides a conversational interface where users can ask banking-related questions and receive AI-generated responses.
+
+### Key Features
+
+- **AI-Powered Chat Interface:** Allows users to interact with the banking assistant using natural language.
+- **Intent Classification:** Identifies the intent behind customer questions using a trained Machine Learning model.
+- **RAG-Based Document Retrieval:** Retrieves relevant information from the available banking knowledge base.
+- **Generative AI Responses:** Uses the Groq API to generate contextual responses.
+- **Banking Knowledge Base:** Uses banking-related documents as a source of information.
+- **Interactive Dashboard:** Provides a user-friendly Streamlit interface.
+- **Application Data Storage:** Uses SQLite for application data.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend / UI | Streamlit |
+| Generative AI | Groq API |
+| AI Architecture | Retrieval-Augmented Generation (RAG) |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Database | SQLite |
+| Document Processing | PyPDF |
+| Model Serialization | Joblib |
+| Deployment | Streamlit Community Cloud |
+| Version Control | Git, GitHub |
+
+---
+
+## 🏗️ System Architecture
+
+The application follows a workflow that connects customer input, intent classification, document retrieval, and generative AI.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A["Customer / User"] --> B["Streamlit Chat Interface"]
+    B --> C["Question Processing"]
+
+    C --> D["Intent Classification Model"]
+    C --> E["RAG Engine"]
+
+    E --> F["Banking Knowledge Base"]
+    F --> G["Relevant Document Retrieval"]
+
+    D --> H["Query and Retrieved Context"]
+    G --> H
+
+    H --> I["Groq API - LLM"]
+    I --> J["AI-Generated Response"]
+    J --> B
+    B --> A
+
+    K[("SQLite Database")] <--> B
+
+    L["Training Data"] --> M["Model Training"]
+    M --> D
+```
+
+### Working Process
+
+1. **User Input:** The customer enters a banking-related question through the Streamlit interface.
+2. **Question Processing:** The application receives and processes the submitted question.
+3. **Intent Classification:** The trained Machine Learning model identifies the query intent.
+4. **Document Retrieval:** The RAG engine searches the banking knowledge base for relevant information.
+5. **Context Preparation:** The question and retrieved information are prepared as context for the language model.
+6. **Response Generation:** The Groq-powered LLM generates a response based on the supplied context.
+7. **Output:** The generated answer is displayed to the customer through the Streamlit interface.
+
+---
+
+## 📂 Project Structure
+
+```text
+AIHack26-PS04-NeuroNex/
+│
+├── app.py
+│
+├── rag_engine.py
+│
+├── train_model.py
+│
+├── test_model.py
+│
+├── banking_intent_model.pkl
+│
+├── requirements.txt
+│
+├── .env.example
+│
+├── .gitignore
+│
+├── README.md
+│
+├── banking_docs/
+│   └── Banking knowledge documents
+│
+├── data/
+│   └── Dataset and supporting data
+│
+└── docs/
+    ├── architecture.md
+    └── screenshots/
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Python 3.12
+- Git
+- Groq API key
+- VS Code or another Python IDE
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/badihehalnikitha1006/AIHack26-PS04-NeuroNex.git
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd AIHack26-PS04-NeuroNex
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### Step 4: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 5: Configure the Groq API Key
+
+Create a `.env` file using `.env.example` as a reference.
+
+Add your API key:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+For Streamlit Community Cloud, configure the key through the application's **Settings → Secrets** section.
+
+**Important:** Never upload your actual API key or `.env` file to GitHub.
+
+### Step 6: Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
+
+---
+
+## 🧠 Model Training and Testing
+
+The project includes scripts for training and testing the intent-classification model.
+
+### Train the Model
+
+```bash
+python train_model.py
+```
+
+The trained model is saved as:
+
+```text
+banking_intent_model.pkl
+```
+
+### Test the Model
+
+```bash
+python test_model.py
+```
+
+The test script can be used to check the model's performance against the available test data.
+
+---
+
+## 📚 Dataset and Knowledge Base
+
+The project uses banking-related documents and supporting data for customer-query processing.
+
+| Resource | Location |
+|---|---|
+| Banking Knowledge Documents | `banking_docs/` |
+| Supporting Dataset | `data/` |
+| Trained Intent Model | `banking_intent_model.pkl` |
+
+
+
+Only include verified dataset sources and licence information.
+
+---
+
+## 🧪 Testing and Evaluation
+
+The application includes a model testing script and can be evaluated using relevant banking customer queries.
+
+Suggested evaluation dimensions:
+
+| Metric | Purpose |
+|---|---|
+| Accuracy | Measures correct intent predictions |
+| Precision | Measures correctness of predicted intents |
+| Recall | Measures how many relevant intents are identified |
+| F1-score | Balances precision and recall |
+| Response Relevance | Checks whether answers address customer questions |
+| Retrieval Relevance | Checks whether retrieved documents support the answers |
+
+
+## 🎥 Project Demo Video
+
+**Demo Video:** [Add YouTube Unlisted or Google Drive link]
+
+The demo should explain:
+
+1. Introduction to the problem statement.
+2. Overview of the NeuroNex solution.
+3. Main features and technology stack.
+4. Live demonstration of the application.
+5. System architecture and expected impact.
+
+---
+
+## 🔮 Future Enhancements
+
+- Multilingual banking customer support.
+- Improved document retrieval and response accuracy.
+- Expanded banking knowledge base.
+- More comprehensive query classification.
+- Additional testing and performance monitoring.
+- Enhanced customer-support workflows.
+
+---
+
+## 🔐 Security Considerations
+
+- API keys are stored in environment variables or Streamlit Secrets.
+- Sensitive credentials should never be committed to the public repository.
+- Responses should be grounded in relevant banking information.
+- The application is a support assistant and should not be treated as a replacement for official banking decisions or verified financial advice.
+
+---
+
+## 🏁 Conclusion
+
+NeuroNex demonstrates how Generative AI, Machine Learning, and Retrieval-Augmented Generation can be combined to build an intelligent banking customer-support assistant.
+
+By providing a conversational interface and retrieving relevant information from banking documents, the project aims to make banking information more accessible and customer support more efficient.
+
+**Built with dedication by Team NeuroNex – GPCET.**
+
+---
+
+### AIHack26 | PS-04
+
+**GenAI Customer-Support Copilot for Banking**
+
