@@ -1,4 +1,4 @@
-# NeuroNex – Banking AI Copilot
+# Banking AI Copilot
 
 ### AIHack26 | PS-04 – GenAI Customer-Support Copilot for Banking
 
