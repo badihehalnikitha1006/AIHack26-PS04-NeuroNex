@@ -14,24 +14,6 @@
 | GitHub Repository | [View Source Code](https://github.com/badihehalnikitha1006/AIHack26-PS04-NeuroNex) |
 | GitHub Pages | [Open NeuroNex](https://badihehalnikitha1006.github.io/AIHack26-PS04-NeuroNex/) |
 
----
-
-## 👥 Team Details
-
-**Team Name:** NeuroNex  
-**Team Lead:** Nikitha – 24ATA05028  
-**College:** G. Pullaiah College of Engineering and Technology (GPCET)
-
-| S.No. | Team Member Name | Roll Number |
-|---:|---|---|
-| 1 | Nikitha | 24ATA05028 |
-| 2 | Thanmayi | 24ATA05041 |
-| 3 | P. Samitha | 24ATA05246 |
-| 4 | S. Mayuri | 24ATA05282 |
-| 5 | N. Bindhu Saritha | 24ATA05241 |
-| 6 | B. Sri Nandini | 24ATA05030 |
-| 7 | Kummari Jyosthna | 24ATA05178 |
-| 8 | Besta Mounika | 24ATA05039 |
 
 **Problem Statement:** PS-04 – GenAI Customer-Support Copilot for Banking
 
